@@ -2,10 +2,10 @@
 
 fastfetch
 
-echo -e "Launching system update...\n"
+echo -e "\nLaunching system update...\n"
 sudo -v 
 
-yay --color always --noconfirm || sudo pacman --color always --noconfirm -Syu
+yay --color always --noconfirm --sudoloop || sudo pacman --color always --noconfirm -Syu
 echo
 
 if command -v flatpak >/dev/null 2>&1; then

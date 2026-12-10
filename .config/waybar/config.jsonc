@@ -8,7 +8,7 @@
     // Choose the order of the modules
     "modules-left": ["custom/archlogo", "memory", "hyprland/language", "clock"],
     "modules-center": ["hyprland/workspaces", "hyprland/window", "tray"],
-    "modules-right": ["pulseaudio", "backlight", "battery", "network"],
+    "modules-right": ["mpris", "pulseaudio", "backlight", "battery", "network"],
     // Modules configuration
     "hyprland/workspaces": {
         "active-only": true,
@@ -76,11 +76,6 @@
         "format": "{:%H:%M}",
         "tooltip-format": "<tt>{:%d} {calendar}</tt>"
     },
-    "cpu": {
-        "format": "CPU: {usage}%",
-        "tooltip": false,
-        "on-click": "kitty htop"
-    },
     "memory": {
       "format": "RAM: {}%",
       "tooltip-format": "{used}/{total}G",
@@ -139,17 +134,12 @@
         "format-muted": "",
         "on-click": "pavucontrol"
     },
-    "custom/media": {
-        "format": "{icon} {}",
-        "return-type": "json",
-        "max-length": 40,
-        "format-icons": {
-            "spotify": "",
-            "default": "🎜"
-        },
-        "escape": true,
-        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
-        // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
+    "mpris": {
+        "player": "mpv",
+        "format": "",
+        "format-paused": "",
+        "on-click": "ignis toggle mpris",
+        "tooltip": false
     },
     "custom/powerbutton": {
         "format": "",

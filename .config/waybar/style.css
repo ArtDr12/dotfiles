@@ -24,23 +24,16 @@
   padding-left: 10px;
 }
 
-#clock, 
-#battery, 
-#cpu, #memory, 
-#backlight, 
-#network, 
-#pulseaudio, 
-#language, 
-#custom-archlogo {
+#custom-archlogo, #language, #memory, #clock,
+#mpris, #pulseaudio, #backlight, #battery, #network {
     border: 3px solid #282828;
 }
 
-#cpu, #memory, #clock,
+#memory, #clock,
 #window, #tray,
-#pulseaudio, #backlight, #battery {
+#pulseaudio, #backlight, #battery, #mpris {
     padding-top: 3px;
 }
-
 
 #workspaces, #window, #tray {
     border: 3px solid #383838;
@@ -82,6 +75,12 @@ window#waybar.empty #window {
     padding-right: 11px;
 }
 
+#mpris {
+    color: #457ad1;
+    padding-left: 11px;
+    padding-right: 11px;
+}
+
 #battery {
     color: #0060ff;
     padding-left: 12px;
@@ -112,7 +111,7 @@ window#waybar.empty #window {
     border-color: #002666;
 }
 
-#cpu, #memory {
+#memory {
     color: #3050ff;
     padding-left: 13px;
     padding-right: 13px;

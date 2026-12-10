@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 
-# Options
 shutdown='Shutdown'
 reboot='Reboot'
 lock='Lock'
@@ -8,17 +7,14 @@ suspend='Suspend'
 logout='Logout'
 back='Back'
 
-# Ask for confirmation
 confirm() {
 	echo -e "Yes\nNo" | rofi -markup-rows -dmenu -mesg 'Are you Sure?' -theme-str 'inputbar { enabled: false; }'
 }
 
-# Pass variables to rofi dmenu
 run_rofi() {
   (echo -e "$shutdown\n$reboot\n$lock\n$suspend\n$logout\n$back" | rofi -dmenu -theme-str 'inputbar { enabled: false; }') || run_cmd --back
 }
 
-# Execute Command
 run_cmd() {
   if [[ $1 == '--back' ]]; then 
     $HOME/.scripts/menu/menu.sh
@@ -43,25 +39,12 @@ run_cmd() {
 	fi
 }
 
-# Actions
 chosen="$(run_rofi)"
 case ${chosen} in
-    $shutdown)
-		run_cmd --shutdown
-        ;;
-    $reboot)
-		run_cmd --reboot
-        ;;
-    $lock)
-    run_cmd --lock
-        ;;
-    $suspend)
-		run_cmd --suspend
-        ;;
-    $logout)
-		run_cmd --logout
-        ;;
-    $back)
-    run_cmd --back 
-        ;;
+    $shutdown) run_cmd --shutdown;;
+    $reboot) run_cmd --reboot;;
+    $lock) run_cmd --lock;;
+    $suspend) run_cmd --suspend;;
+    $logout) run_cmd --logout;;
+    $back) run_cmd --back;;
 esac
